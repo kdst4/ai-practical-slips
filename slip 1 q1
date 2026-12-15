@@ -1,0 +1,20 @@
+def f(x):
+    return -x**2 + 4*x
+
+x = 0
+step_size = 0.1
+
+while True:
+    current = f(x)
+    left = f(x - step_size)
+    right = f(x + step_size)
+
+    if right > current:
+        x += step_size
+    elif left > current:
+        x -= step_size
+    else:
+        break
+
+print("Maximum value of x:", round(x, 2))
+print("Maximum value of f(x):", round(f(x), 2))

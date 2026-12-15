@@ -1,0 +1,22 @@
+
+monkey = "door"
+box = "window"
+banana = "middle"
+
+print("Initial State:")
+print("Monkey:", monkey)
+print("Box:", box)
+print("Banana:", banana)
+
+print("\nSteps to get banana:")
+print("1. Monkey moves to the box.")
+monkey = box
+
+print("2. Monkey pushes the box under the banana.")
+box = banana
+monkey = banana
+
+print("3. Monkey climbs on the box.")
+print("4. Monkey grabs the banana.")
+
+print("\nMonkey gets the banana!")

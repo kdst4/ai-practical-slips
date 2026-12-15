@@ -1,0 +1,19 @@
+
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+
+nltk.download('stopwords')
+nltk.download('punkt')
+
+file = open("sample.txt", "r")
+text = file.read()
+file.close()
+
+words = word_tokenize(text)
+stop_words = set(stopwords.words('english'))
+
+result = [word for word in words if word.lower() not in stop_words]
+
+print("Original Text:", text)
+print("After Removing Stop Words:", " ".join(result))

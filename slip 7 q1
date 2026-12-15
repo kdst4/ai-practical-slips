@@ -1,0 +1,69 @@
+
+board = [" "] * 9
+
+def check():
+    wins = [(0,1,2), (3,4,5), (6,7,8),
+            (0,3,6), (1,4,7), (2,5,8),
+            (0,4,8), (2,4,6)]
+    for a,b,c in wins:
+        if board[a] == board[b] == board[c] != " ":
+            return board[a]
+    return None
+
+def minimax(player, alpha, beta):
+    winner = check()
+    if winner == "X": return -1
+    if winner == "O": return 1
+    if " " not in board: return 0
+
+    if player == "O":
+        best = -10
+        for i in range(9):
+            if board[i] == " ":
+                board[i] = "O"
+                best = max(best, minimax("X", alpha, beta))
+                board[i] = " "
+                alpha = max(alpha, best)
+                if beta <= alpha: break
+        return best
+    else:
+        best = 10
+        for i in range(9):
+            if board[i] == " ":
+                board[i] = "X"
+                best = min(best, minimax("O", alpha, beta))
+                board[i] = " "
+                beta = min(beta, best)
+                if beta <= alpha: break
+        return best
+
+def play():
+    while True:
+        print("\n", board[0:3], "\n", board[3:6], "\n", board[6:9])
+        if check():
+            print(check(), "Wins!")
+            break
+        if " " not in board:
+            print("Draw!")
+            break
+
+        pos = int(input("Enter position (0-8): "))
+        if pos < 0 or pos > 8 or board[pos] != " ":
+            print("Invalid position!")
+            continue
+        board[pos] = "X"
+
+        if check() or " " not in board:
+            continue
+
+        best, move = -10, -1
+        for i in range(9):
+            if board[i] == " ":
+                board[i] = "O"
+                score = minimax("X", -10, 10)
+                board[i] = " "
+                if score > best:
+                    best, move = score, i
+        board[move] = "O"
+
+play()

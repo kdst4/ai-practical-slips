@@ -1,0 +1,8 @@
+
+sentence = input("Enter a sentence: ")
+
+words = sentence.split()
+
+words.sort(key=str.lower)
+
+print("Alphabetical order:", " ".join(words))

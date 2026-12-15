@@ -1,0 +1,26 @@
+
+import random
+
+word = random.choice(["python", "computer", "science"])
+guessed = ""
+chances = 6
+
+while chances > 0:
+    for ch in word:
+        print(ch if ch in guessed else "_", end=" ")
+    print()
+
+    if all(ch in guessed for ch in word):
+        print("You Win!")
+        break
+
+    guess = input("Enter a letter: ").lower()
+
+    if guess in word:
+        guessed += guess
+    else:
+        chances -= 1
+        print("Wrong Guess! Chances left:", chances)
+
+if chances == 0:
+    print("Game Over! Word was:", word)

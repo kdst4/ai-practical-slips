@@ -1,0 +1,37 @@
+
+from queue import PriorityQueue
+
+graph = {
+    'A': [('B', 9), ('C', 4), ('D', 7)],
+    'B': [('E', 11)],
+    'C': [('E', 17), ('F', 12)],
+    'D': [('F', 14)],
+    'E': [('G', 5)],
+    'F': [('G', 9)],
+    'G': []
+}
+
+def astar(start, goal):
+    pq = PriorityQueue()
+    pq.put((0, start, [start]))
+    visited = set()
+
+    while not pq.empty():
+        cost, node, path = pq.get()
+
+        if node == goal:
+            print("Shortest Path:", path)
+            print("Total Cost:", cost)
+            return
+
+        if node not in visited:
+            visited.add(node)
+
+            for neighbour, weight in graph[node]:
+                if neighbour not in visited:
+                    pq.put((cost + weight, neighbour,
+                            path + [neighbour]))
+
+    print("Goal not found")
+
+astar('A', 'G')

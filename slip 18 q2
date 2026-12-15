@@ -1,0 +1,65 @@
+
+from queue import PriorityQueue
+
+
+ROWS, COLS = 4, 6
+
+
+objects = [(1, 2)] * 5 + [(1, 1)] * 4
+
+def astar():
+    pq = PriorityQueue()
+    initial = (tuple([0] * (ROWS * COLS)), 0)
+
+    pq.put((0, initial))
+    visited = set()
+
+    while not pq.empty():
+        cost, (room, index) = pq.get()
+
+        if (room, index) in visited:
+            continue
+        visited.add((room, index))
+
+       
+        if index == len(objects):
+            print("Final Room Arrangement:")
+            for i in range(ROWS):
+                print(room[i*COLS:(i+1)*COLS])
+            print("All objects placed successfully!")
+            return
+
+        h, w = objects[index]
+
+       
+        try:
+            pos = room.index(0)
+        except ValueError:
+            continue
+
+        r, c = divmod(pos, COLS)
+
+        
+        for height, width in [(h, w), (w, h)]:
+            if r + height <= ROWS and c + width <= COLS:
+                new_room = list(room)
+                cells = []
+
+                for i in range(r, r + height):
+                    for j in range(c, c + width):
+                        cells.append(i * COLS + j)
+
+                if all(new_room[x] == 0 for x in cells):
+                    for x in cells:
+                        new_room[x] = index + 1
+
+                    new_state = (tuple(new_room), index + 1)
+
+                    heuristic = len(objects) - index - 1
+                    new_cost = cost + 1
+
+                    pq.put((new_cost + heuristic, new_state))
+
+    print("Arrangement not possible!")
+
+astar()

@@ -1,0 +1,31 @@
+
+from collections import deque
+
+def water_jug():
+    q = deque([(0, 0)])
+    visited = set()
+
+    while q:
+        x, y = q.popleft()
+
+        if (x, y) in visited:
+            continue
+        visited.add((x, y))
+
+        print(x, y)
+
+        if y == 4:
+            print("Goal Reached!")
+            return
+
+        states = [
+            (5, y), (x, 7), (0, y), (x, 0),
+            (x-min(x, 7-y), y+min(x, 7-y)),
+            (x+min(y, 5-x), y-min(y, 5-x))
+        ]
+
+        for state in states:
+            if state not in visited:
+                q.append(state)
+
+water_jug()

@@ -1,0 +1,31 @@
+
+graph1 = {
+    '1': ['2', '3', '4'],
+    '2': ['1', '4', '5'],
+    '3': ['1', '4'],
+    '4': ['2', '7'],
+    '5': ['6', '7'],
+    '6': ['5', '7'],
+    '7': ['4', '5', '6']
+}
+
+def dfs(graph, start, goal):
+    stack = [start]
+    visited = []
+
+    while stack:
+        node = stack.pop()
+
+        if node not in visited:
+            print(node, end=" ")
+            visited.append(node)
+
+            if node == goal:
+                print("\nGoal node found!")
+                return
+
+            stack.extend(reversed(graph[node]))
+
+    print("\nGoal node not found!")
+
+dfs(graph1, '2', '7')

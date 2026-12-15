@@ -1,0 +1,41 @@
+
+print("Welcome to College Information Chatbot!")
+print("Ask me about college information.")
+print("Type 'bye' to exit.")
+
+while True:
+    question = input("\nYou: ").lower()
+
+    if "admission" in question:
+        print("Bot: Admissions are based on eligibility and merit.")
+
+    elif "courses" in question:
+        print("Bot: Our college offers BCA, BSc, BCom and BA courses.")
+
+    elif "fees" in question:
+        print("Bot: Contact the college office for fee details.")
+
+    elif "library" in question:
+        print("Bot: The library provides books, journals and study materials.")
+
+    elif "exam" in question:
+        print("Bot: Examination details are available from the exam department.")
+
+    elif "department" in question:
+        print("Bot: Our college has Science, Commerce and Arts departments.")
+
+    elif "sports" in question:
+        print("Bot: Our college provides indoor and outdoor sports facilities.")
+
+    elif "timing" in question:
+        print("Bot: College timing is 10 AM to 5 PM.")
+
+    elif "principal" in question:
+        print("Bot: Contact the college office for principal details.")
+
+    elif "bye" in question:
+        print("Bot: Thank you! Have a nice day.")
+        break
+
+    else:
+        print("Bot: Sorry, I don't have that information.")

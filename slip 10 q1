@@ -1,0 +1,17 @@
+
+from itertools import permutations
+
+letters = 'TWOFUR'
+
+for p in permutations(range(10), 6):
+    T, W, O, F, U, R = p
+
+    if T != 0 and F != 0:
+        TWO = 100*T + 10*W + O
+        FOUR = 1000*F + 100*O + 10*U + R
+
+        if TWO + TWO == FOUR:
+            print("TWO =", TWO)
+            print("FOUR =", FOUR)
+            print(TWO, "+", TWO, "=", FOUR)
+            break

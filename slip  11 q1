@@ -1,0 +1,22 @@
+
+def means_ends(start, goal):
+    print("Initial String:", start)
+
+    while start != goal:
+        if len(start) < len(goal):
+            start += goal[len(start)]
+        elif len(start) > len(goal):
+            start = start[:-1]
+        else:
+            i = next(i for i in range(len(start))
+                     if start[i] != goal[i])
+            start = start[:i] + goal[i] + start[i+1:]
+
+        print("Current String:", start)
+
+    print("Goal Reached!")
+
+s = input("Enter initial string: ")
+g = input("Enter goal string: ")
+
+means_ends(s, g)

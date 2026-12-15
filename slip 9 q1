@@ -1,0 +1,40 @@
+
+from heapq import heappush, heappop
+
+start = (1, 2, 3, 4, 0, 6, 7, 5, 8)
+goal  = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+
+def heuristic(state):
+    return sum(state[i] != 0 and state[i] != goal[i]
+               for i in range(9))
+
+def astar():
+    pq = []
+    heappush(pq, (0, start))
+    visited = set()
+
+    while pq:
+        cost, state = heappop(pq)
+
+        if state == goal:
+            print("Goal State Reached:", state)
+            return
+
+        if state in visited:
+            continue
+        visited.add(state)
+
+        i = state.index(0)
+
+        for j in [i-3, i+3, i-1, i+1]:
+            if 0 <= j < 9 and (abs(i-j) == 3 or i//3 == j//3):
+                new = list(state)
+                new[i], new[j] = new[j], new[i]
+                new = tuple(new)
+
+                if new not in visited:
+                    heappush(pq, (cost + 1 + heuristic(new), new))
+
+    print("No solution found")
+
+astar()

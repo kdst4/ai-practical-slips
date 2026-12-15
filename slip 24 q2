@@ -1,0 +1,27 @@
+
+from itertools import permutations
+
+letters = 'CROSSADNGE'
+letters = ''.join(set(letters))
+
+for p in permutations(range(10), len(letters)):
+    d = dict(zip(letters, p))
+
+    if d['C'] == 0 or d['R'] == 0 or d['D'] == 0:
+        continue
+
+    CROSS = (d['C']*10000 + d['R']*1000 +
+             d['O']*100 + d['S']*11)
+
+    ROADS = (d['R']*10000 + d['O']*1000 +
+             d['A']*100 + d['D']*10 + d['S'])
+
+    DANGER = (d['D']*100000 + d['A']*10000 +
+              d['N']*1000 + d['G']*100 +
+              d['E']*10 + d['R'])
+
+    if CROSS + ROADS == DANGER:
+        print("CROSS =", CROSS)
+        print("ROADS =", ROADS)
+        print("DANGER =", DANGER)
+        break

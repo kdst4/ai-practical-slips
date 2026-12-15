@@ -1,0 +1,19 @@
+
+from itertools import permutations
+
+letters = 'GOTU'
+
+for p in permutations(range(10), 4):
+    G, O, T, U = p
+
+    if G != 0 and O != 0 and T != 0:
+        GO = 10 * G + O
+        TO = 10 * T + O
+        OUT = 100 * O + 10 * U + T
+
+        if GO + TO == OUT:
+            print("GO =", GO)
+            print("TO =", TO)
+            print("OUT =", OUT)
+            print(GO, "+", TO, "=", OUT)
+            break
